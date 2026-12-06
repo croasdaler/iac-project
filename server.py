@@ -39,4 +39,4 @@ def health():
 	return message + "<p>NOTE: This is for educational purposes only, do not use as valid medical advice. Talk to a doctor instead.</p>\n"
 
 if __name__ == "__main__":
-	app.run(port=5000)
+	app.run(host="0.0.0.0", port=5000)
