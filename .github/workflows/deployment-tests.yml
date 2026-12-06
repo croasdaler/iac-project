@@ -1,0 +1,48 @@
+name: Deployment Test
+
+on:
+  push:
+  workflow_dispatch:
+
+
+jobs:
+  deployment:
+    name: Deployment
+    runs-on: ubutnu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v4.0.1
+
+      - name: Initialize Terraform
+        run: terraform init
+
+      - name: Check Formatting
+        run: terraform fmt -check
+
+      - name: Validate Configuration
+        run: terraform validate
+
+      - name: Generate Terraform Plan
+        run: terraform plan -out tfplan
+
+      - name: Deploy Infrastructure
+        run: terraform apply tfplan
+
+      - name: Check Docker Containers
+        run: docker ps
+
+      - name: Test Web Application
+        run: curl --fail --retry 5 --retry-connrefused --retry-delay 2 "http://localhost:8080/health?sys=121&dia=72"
+
+      - name: Clean up
+        if: always()
+        run: |
+          terraform destroy -auto-approve || true
