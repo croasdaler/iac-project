@@ -39,6 +39,9 @@ jobs:
       - name: Check Docker Containers
         run: docker ps
 
+      - name: Inspect Docker Network
+        run: docker network inspect backend
+
       - name: Test Web Application
         run: curl --fail --retry 5 --retry-connrefused --retry-delay 2 "http://localhost:8080/health?sys=121&dia=72"
 
