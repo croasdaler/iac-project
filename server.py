@@ -5,16 +5,17 @@ app = Flask(__name__)
 app.jinja_env.keep_trailing_newline = True
 
 def blood_pressure(sys, dia):
-	if sys < 120 and dia < 80:
-		return "Normal"
-	elif (sys >= 120 and sys <= 129) and dia < 80:
-		return "Elevated"
-	elif (sys >= 130 and sys <= 139) or (dia >= 80 and dia <= 89):
-		return "Stage 1 Hypertension"
-	elif sys >= 140 or dia >= 90:
-		return "Stage 2 Hypertension"
-	elif sys >= 180 or dia >= 120:
+    if sys >= 180 or dia >= 120:
 		return "Hypertensive Emergency"
+    elif sys >= 140 or dia >= 90:
+		return "Stage 2 Hypertension"
+    elif (sys >= 130 and sys <= 139) or (dia >= 80 and dia <= 89):
+		return "Stage 1 Hypertension"
+    elif (sys >= 120 and sys <= 129) and dia < 80:
+		return "Elevated"
+    else:
+        return "Normal"
+    
 
 
 @app.route("/")
